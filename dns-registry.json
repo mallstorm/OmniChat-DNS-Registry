@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "updated": "2026-12-09T18:04:14Z",
-  "description": "Public DNS registry for OmniChat/GPT Drive Smart Routing. Lists only DoH endpoints that answered all DNS probes in the latest registry check. A DNS reply does not guarantee site or sign-in access; clients should live-probe before selection.",
+  "updated": "2026-12-12T02:03:16Z",
+  "description": "Public DNS registry for OmniChat/GPT Drive Smart Routing. Active profiles are DoH endpoints that answered all DNS probes in the latest registry check. A DNS reply does not guarantee site or sign-in access; clients should live-probe before selection.",
   "verification": {
     "date": "2026-12-09",
     "method": "Cloud-network DoH GET probes (DNS wire format, type A) for chatgpt.com, gemini.google.com and claude.ai. Kept endpoints that returned DNS NOERROR with a nonempty answer section for all three. Unverified DoT endpoints and inactive catalog placeholders are excluded. This check does not verify site access or sustained uptime.",
@@ -211,7 +211,7 @@
     {
       "id": "comss-one",
       "name": "Comss.one DNS",
-      "enabled": true,
+      "enabled": false,
       "priority": 20,
       "capabilities": [
         "openai",
@@ -275,7 +275,7 @@
         "doh": "https://dns.comss.one/dns-query"
       },
       "source_url": "https://www.comss.ru/page.php?id=7315",
-      "notes": "Official Comss.one DoH endpoint."
+      "notes": "Excluded from the active AI Smart DNS catalog: Comss.one states that ChatGPT, Claude and Gemini no longer work through its DNS. The resolver may still answer ordinary DNS queries."
     },
     {
       "id": "xbox-dns",
