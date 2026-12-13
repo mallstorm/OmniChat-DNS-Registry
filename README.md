@@ -1,69 +1,36 @@
 # OmniChat DNS Registry
 
-Public remote DNS registry for OmniChat Smart Routing.
+Открытый реестр DNS-профилей для Smart Routing в OmniChat и GPT Drive. Клиенты загружают [`dns-registry.json`](dns-registry.json) по [постоянной ссылке на ветку `main`](https://raw.githubusercontent.com/mallstorm/OmniChat-DNS-Registry/main/dns-registry.json).
 
-OmniChat downloads the registry from:
+## Какие профили доступны
 
-`https://raw.githubusercontent.com/mallstorm/OmniChat-DNS-Registry/main/dns-registry.json`
+Включены DoH-профили DNS-AI, GeoHide EU, GeoHide US, Xbox DNS, dns.malw.link, dns.malw.link · Cloudflare Gateway и Bezmezhau DNS. Comss.one DNS присутствует в реестре, но отключён. Актуальное состояние каждого профиля задаёт поле `enabled`.
 
-## Active public secure DNS providers
+Дата и метод последней проверки указаны в `verification`. При проверке от 9 декабря 2026 года резолверы опрашивались из облачной сети: по DoH запрашивались A-записи для `chatgpt.com`, `gemini.google.com` и `claude.ai`. Успешный DNS-ответ не гарантирует доступ к сайту, возможность входа или стабильную работу в сети пользователя. Клиенту следует проверять маршрут в своей сети перед выбором.
 
-- Comss.one DNS
-- dns.malw.link
-- Xbox DNS
-- Astracat DNS
-- GeoHide DNS
-- Mafioznik DNS
+## Формат
 
-The registry also records services discussed for future support that currently require
-an account, client-IP authorization, a personalized endpoint, or legacy UDP/TCP DNS:
-Control D Custom, DNSFlex Smart DNS, KeepSolid SmartDNS, TorGuard Smart DNS and
-Smart DNS Proxy. These are catalog-only and disabled by default.
+- `version: 1` — версия формата, которую поддерживает OmniChat.
+- `protocols.doh` — адрес DNS-over-HTTPS, `protocols.dot` — адрес DNS-over-TLS, если он указан. Сейчас включённые профили содержат только DoH.
+- `domains` — домены, для которых Smart Routing рассматривает профиль; `capabilities` — метки сервисов.
+- `priority` — исходный приоритет: меньшее число даёт преимущество при прочих равных. Измерения доступности могут изменить порядок.
+- `enabled: false` — отключение профиля по реестру без выпуска нового APK.
+- `bootstrap_ips` — необязательные IP-адреса для подключения, если системный DNS не разрешает имя резолвера. SNI и проверка сертификата TLS продолжают использовать исходное имя.
 
-## Format
+### Smart Routing v2
 
-`version: 1` is the format currently supported by OmniChat.
-
-Each usable provider has one or both of:
-
-- `protocols.doh` — DNS-over-HTTPS URL
-- `protocols.dot` — DNS-over-TLS endpoint
-
-`domains` controls which hostnames Smart Routing considers that provider for.
-`capabilities` are descriptive provider/service tags and are reserved for provider-aware
-health checks and routing.
-
-Lower `priority` values are tried first.
-
-Set `enabled` to `false` to remotely disable a provider without releasing a new APK.
-
-## Safety
-
-Do not add passwords, API keys, OAuth tokens, account-specific resolver IDs, or any
-other secrets to this public repository.
-
-
-## Smart Routing v2
-
-OmniChat 0.8.69+ can use optional `probes` metadata from each provider to test a
-resolver separately for each AI service. A probe performs DNS resolution through that
-resolver, a TLS handshake to the target service and an anonymous HTTPS reachability
-check. No API keys, OAuth tokens, cookies or chat content are sent.
-
-Example:
+OmniChat 0.8.69+ поддерживает необязательный объект `probes` с проверками отдельных сервисов. Пример формата:
 
 ```json
-"probes": {
-  "gemini": [{"host": "gemini.google.com", "https": true}],
-  "openai": [{"host": "chatgpt.com", "https": true}],
-  "github_copilot": [{"host": "api.githubcopilot.com", "https": true}]
+{
+  "probes": {
+    "gemini": [{"host": "gemini.google.com", "https": true}],
+    "openai": [{"host": "chatgpt.com", "https": true}],
+    "github_copilot": [{"host": "api.githubcopilot.com", "https": true}]
+  }
 }
 ```
 
-The app combines availability, DNS latency, TLS latency, HTTP reachability, jitter and
-real transport failures into a per-network, per-service route score. A small registry
-`priority` bias remains, but it no longer overrides clearly better measured routes.
+Проверка включает DNS-разрешение через выбранный резолвер, TLS-рукопожатие и анонимный запрос HTTPS. Клиент оценивает маршрут для каждой сети и сервиса по доступности, задержке DNS и TLS, разбросу задержек и ошибкам соединения. Токены, API-ключи, файлы cookie и содержимое чатов при проверке не отправляются.
 
-Optional `bootstrap_ips` may be added to a resolver profile when the system DNS cannot
-resolve the resolver hostname itself. TLS certificate validation and SNI still use the
-original resolver hostname.
+Не добавляйте в публичный реестр пароли, токены, API-ключи и персональные идентификаторы резолверов.
