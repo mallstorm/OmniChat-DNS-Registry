@@ -73,7 +73,9 @@
         "*.copilot.microsoft.com"
       ],
       "protocols": {
-        "doh": "https://dns.dns-ai.ru/dns-query"
+        "doh": "https://dns.dns-ai.ru/dns-query",
+        "dot": "dns.dns-ai.ru",
+        "doq": "dns.dns-ai.ru"
       },
       "source_url": "https://dns-ai.ru/",
       "notes": "AI-focused Smart DNS; provider documents foreign egress for selected AI domains."
@@ -272,7 +274,8 @@
         "*.copilot.microsoft.com"
       ],
       "protocols": {
-        "doh": "https://dns.comss.one/dns-query"
+        "doh": "https://dns.comss.one/dns-query",
+        "dot": "dns.comss.one"
       },
       "source_url": "https://www.comss.ru/page.php?id=7315",
       "notes": "Excluded from the active AI Smart DNS catalog: Comss.one states that ChatGPT, Claude and Gemini no longer work through its DNS. The resolver may still answer ordinary DNS queries."
@@ -339,7 +342,8 @@
         "*.copilot.microsoft.com"
       ],
       "protocols": {
-        "doh": "https://xbox-dns.ru/dns-query"
+        "doh": "https://xbox-dns.ru/dns-query",
+        "dot": "xbox-dns.ru"
       },
       "source_url": "https://xbox-dns.ru/",
       "notes": "Smart DNS/OpenAI gateway; keep runtime health checks enabled because availability can change."
@@ -409,7 +413,8 @@
         "*.copilot.microsoft.com"
       ],
       "protocols": {
-        "doh": "https://dns.malw.link/dns-query"
+        "doh": "https://dns.malw.link/dns-query",
+        "dot": "dns.malw.link"
       },
       "source_url": "https://info.dns.malw.link/",
       "notes": "Official direct resolver."
@@ -479,7 +484,8 @@
         "*.copilot.microsoft.com"
       ],
       "protocols": {
-        "doh": "https://5u35p8m9i7.cloudflare-gateway.com/dns-query"
+        "doh": "https://5u35p8m9i7.cloudflare-gateway.com/dns-query",
+        "dot": "5u35p8m9i7.cloudflare-gateway.com"
       },
       "source_url": "https://info.dns.malw.link/",
       "notes": "Same malw.link policy via Cloudflare Gateway; alternate path."
@@ -634,7 +640,8 @@
       "candidate": true,
       "protocols": {
         "doh": "https://dns.magicdns.ru/dns-query",
-        "dot": "dns.magicdns.ru"
+        "dot": "dns.magicdns.ru",
+        "doq": "dns.magicdns.ru"
       },
       "notes": "Кандидат для диагностики: в облачном тесте HTTP 503.",
       "capabilities": [],
@@ -648,7 +655,8 @@
       "candidate": true,
       "protocols": {
         "doh": "https://api.magicinfo.art/dns-query",
-        "dot": "api.magicinfo.art"
+        "dot": "api.magicinfo.art",
+        "doq": "api.magicinfo.art"
       },
       "notes": "Кандидат для диагностики: в облачном тесте HTTP 503.",
       "capabilities": [],
@@ -685,6 +693,6 @@
   ],
   "contour_verification": {
     "date": "2026-12-25",
-    "notes": "Imported seven ContourScope provider candidates. Cloud probe evidence is not proof of service access from a user's network. enabled is the registry's initial default, not a device health result. Disabled profiles remain available for manual rechecks."
+    "notes": "Imported seven ContourScope provider candidates. Cloud probe evidence is not proof of service access from a user's network. enabled is the registry's initial default, not a device health result. Disabled profiles remain available for manual rechecks. DoT/DoQ hostnames imported from documented Contour profiles; DoQ is diagnostic only and has not been proven on physical Android."
   }
 }
